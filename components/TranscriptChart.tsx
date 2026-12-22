@@ -1,10 +1,21 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { areas, gpa, semesters, sum, type Area } from "@/lib/content";
 
 export default function TranscriptChart() {
   const [area, setArea] = useState<Area | null>(null);
+  const strip = useRef<HTMLDivElement>(null);
+
+  // On narrow screens the semesters scroll sideways, so a picked course can be
+  // out of sight. Bring the first semester that has one to the front.
+  const pick = (next: Area | null) => {
+    setArea(next);
+    const box = strip.current!;
+    const at = next ? semesters.findIndex((s) => s.courses.some((c) => c.area === next)) : 0;
+    const column = box.querySelectorAll(".tc-cols > li")[at];
+    box.scrollTo({ left: box.scrollLeft + column.getBoundingClientRect().left - box.getBoundingClientRect().left });
+  };
 
   const picked = semesters.flatMap((s) => s.courses).filter((c) => !area || c.area === area);
   const credits = sum(picked, "ch");
@@ -13,9 +24,9 @@ export default function TranscriptChart() {
     <div className="tc">
       <div className="tc-top">
         <div className="row tight" role="group" aria-label="Filter courses by area">
-          <button type="button" className="pill" aria-pressed={!area} onClick={() => setArea(null)}>All</button>
+          <button type="button" className="pill" aria-pressed={!area} onClick={() => pick(null)}>All</button>
           {areas.map((a) => (
-            <button key={a.id} type="button" className="pill" aria-pressed={area === a.id} onClick={() => setArea(a.id)}>
+            <button key={a.id} type="button" className="pill" aria-pressed={area === a.id} onClick={() => pick(a.id)}>
               {a.label}
             </button>
           ))}
@@ -24,7 +35,7 @@ export default function TranscriptChart() {
           <strong>{gpa(picked).toFixed(2)}</strong> across {picked.length} courses and {credits} credit hours
         </p>
       </div>
-      <div className="tc-scroll" tabIndex={0} role="region" aria-label="Courses by semester">
+      <div ref={strip} className="tc-scroll" tabIndex={0} role="region" aria-label="Courses by semester">
         <ol className="tc-cols">
           {semesters.map((s) => (
             <li key={s.term}>

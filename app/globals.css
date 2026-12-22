@@ -470,9 +470,9 @@ kbd { display: grid; place-items: center; width: 26px; height: 26px; border-radi
 .tc-cols h3 { display: flex; flex-direction: column; padding-bottom: 8px; font-size: 0.95rem; font-weight: 600; letter-spacing: 0; line-height: 1.5; color: var(--soft); }
 .tc-cols h3 strong { font-size: clamp(1.6rem, 2.6vw, 2.4rem); line-height: 1.15; letter-spacing: -0.03em; color: var(--text); }
 .tc-cols ul { display: grid; gap: 3px; }
-.tc-cols li li { display: flex; justify-content: space-between; gap: 6px; height: calc(var(--ch) * 21px + 10px); padding: 6px 9px; border-radius: 5px; background: var(--g); color: var(--ink); font-size: 0.875rem; font-weight: 600; line-height: 1.2; transition: opacity 0.2s; overflow: hidden; }
+.tc-cols li li { display: flex; justify-content: space-between; gap: 6px; min-height: calc(var(--ch) * 21px + 10px); padding: 6px 9px; border-radius: 5px; background: var(--g); color: var(--ink); font-size: 0.875rem; font-weight: 600; line-height: 1.2; transition: background-color 0.2s, color 0.2s, box-shadow 0.2s; overflow: hidden; }
 .tc-cols li b { flex: none; }
-.tc-cols li li[data-off="true"] { opacity: 0.16; }
+.tc-cols li li[data-off="true"] { background: transparent; color: var(--soft); font-weight: 400; box-shadow: inset 0 0 0 1px var(--line); }
 [data-g="A+"] { --g: var(--num); }
 [data-g="A"] { --g: color-mix(in srgb, var(--num) 66%, #ffffff); }
 [data-g="A-"] { --g: color-mix(in srgb, var(--num) 36%, #ffffff); }
@@ -620,7 +620,7 @@ tfoot td { font-weight: 700; }
   .road-view, .road-stage { height: clamp(360px, 98vw, 70svh); }
   .more-main { grid-template-columns: minmax(0, 1fr); padding-left: 26px; }
   .more small { grid-column: 1; }
-  .tc-cols { grid-template-columns: repeat(6, 46vw); }
+  .tc-cols { grid-template-columns: repeat(6, 46%); }
   .months { font-size: 0.95rem; }
   .months span { padding-left: 5px; }
   .slot { flex-basis: 100%; }
@@ -680,6 +680,7 @@ tfoot td { font-weight: 700; }
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-motion="calm"]) {
     scroll-behavior: smooth;
+    .tc-scroll { scroll-behavior: smooth; }
     .hero .ent { animation: read 0.55s cubic-bezier(0.3, 0.7, 0.2, 1) backwards; animation-delay: calc(0.2s + var(--i, 0) * 0.22s); }
     .hero h1 .ent:nth-of-type(2) { --i: 1; }
     .hero h1 .ent:nth-of-type(3) { --i: 2; }

@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import Studio from "./Studio";
 import ThemeToggle from "./ThemeToggle";
 
 const links = [
   ["Work", "#work"],
+  ["Play", "#play"],
   ["Experience", "#experience"],
   ["Skills", "#skills"],
   ["Education", "#education"],
@@ -14,8 +16,27 @@ const links = [
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [here, setHere] = useState("");
   const header = useRef<HTMLElement>(null);
   const button = useRef<HTMLButtonElement>(null);
+
+  // Mark the section being read: the one crossing the upper third.
+  useEffect(() => {
+    const seen = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const hash = `#${e.target.id}`;
+          setHere((now) => (e.isIntersecting ? hash : now === hash ? "" : now));
+        }
+      },
+      { rootMargin: "-33% 0px -66% 0px" },
+    );
+    for (const [, href] of links) {
+      const section = document.querySelector(href);
+      if (section) seen.observe(section);
+    }
+    return () => seen.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -43,7 +64,7 @@ export default function Header() {
         </a>
         <nav id="site-nav" className="nav" data-open={open} aria-label="Sections">
           {links.map(([label, href]) => (
-            <a key={href} href={href} onClick={() => setOpen(false)}>
+            <a key={href} href={href} aria-current={here === href ? "true" : undefined} onClick={() => setOpen(false)}>
               {label}
             </a>
           ))}
@@ -52,6 +73,7 @@ export default function Header() {
           <Link className="btn btn-s" href="/resume">
             Resume
           </Link>
+          <Studio />
           <ThemeToggle />
           <button
             ref={button}

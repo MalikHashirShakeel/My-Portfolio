@@ -49,45 +49,56 @@ export const repos = {
   classroom: gh + "ClassConnect",
 };
 
-export const moreProjects = [
+/** Branches of the project graph; each uses one label colour. */
+export const FIELDS = { systems: "Systems", vision: "Vision", nlp: "Language", tabular: "Prediction", web: "Web" } as const;
+export const FIELD_KIND = { systems: "date", vision: "org", nlp: "name", tabular: "skill", web: "num" } as const;
+
+export const moreProjects: { title: string; text: string; stack: string; url: string; field: keyof typeof FIELDS }[] = [
   {
     title: "Network Analyzer",
+    field: "systems",
     text: "Watches live network traffic, flags anomalies and charts performance.",
     stack: "Python, InfluxDB, Grafana",
     url: "https://github.com/Qambar-12/Network-Analyzer",
   },
   {
     title: "Image Captioning App",
+    field: "vision",
     text: "Upload a picture, choose the decoding settings, get a caption.",
     stack: "Python, Streamlit",
     url: gh + "Image-Captioning-App",
   },
   {
     title: "Fake News Detection",
+    field: "nlp",
     text: "Classifies news articles as real or fake from their text.",
     stack: "Python, NLP, Scikit-learn",
     url: gh + "Fake-News-Detection",
   },
   {
     title: "Airline Customer Satisfaction",
+    field: "tabular",
     text: "Random forest that predicts satisfaction from flight and service data.",
     stack: "Python, Scikit-learn",
     url: gh + "Airline-Customer-Satisfaction-Prediction",
   },
   {
     title: "Breast Cancer Detection",
+    field: "tabular",
     text: "Logistic regression that separates malignant from benign tumours.",
     stack: "Python, Scikit-learn",
     url: gh + "Breast-Cancer-Detection",
   },
   {
     title: "PayScript",
+    field: "web",
     text: "Manages products and generates PDF invoices.",
     stack: "Django, WeasyPrint",
     url: gh + "PayScript",
   },
   {
     title: "Mega Blog App",
+    field: "web",
     text: "Blog with sign-in and a rich text editor.",
     stack: "React, JavaScript",
     url: gh + "Mega-Blog-App",
@@ -295,14 +306,30 @@ export const gpa = (courses: Course[]) => sum(courses, "gp") / sum(courses, "ch"
 
 export const certificates = [
   {
+    id: "dl",
     title: "Deep Learning Specialization",
     url: "https://www.coursera.org/account/accomplishments/specialization/UM8JG3SQEFBP",
+    courses: [
+      "Neural Networks and Deep Learning",
+      "Improving Deep Neural Networks",
+      "Structuring Machine Learning Projects",
+      "Convolutional Neural Networks",
+      "Sequence Models",
+    ],
   },
   {
+    id: "ml",
     title: "Machine Learning Specialization",
     url: "https://www.coursera.org/account/accomplishments/specialization/AH3O6ZISUYM0",
+    courses: [
+      "Supervised Machine Learning: Regression and Classification",
+      "Advanced Learning Algorithms",
+      "Unsupervised Learning, Recommenders, Reinforcement Learning",
+    ],
   },
-];
+] as const;
+
+export const SOLVED = 270;
 
 /* EmailJS identifiers are public by design: they ship to the browser. */
 export const emailjs = {

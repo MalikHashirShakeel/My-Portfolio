@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible_Next } from "next/font/google";
 import { SITE_URL, person } from "@/lib/content";
+import { lookScript } from "@/lib/lookscript";
 import "./globals.css";
 
 const font = Atkinson_Hyperlegible_Next({
@@ -26,20 +27,15 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#15122a" },
+    { media: "(prefers-color-scheme: dark)", color: "#08191f" },
   ],
 };
-
-/* Runs before first paint so the saved theme never flashes. */
-const themeScript = `(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}
-if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
-document.documentElement.dataset.theme=t})()`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={font.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: lookScript }} />
       </head>
       <body>{children}</body>
     </html>

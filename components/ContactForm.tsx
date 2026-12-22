@@ -39,7 +39,12 @@ export default function ContactForm() {
   const send = async (e: React.FormEvent) => {
     e.preventDefault();
     if (status === "sending") return;
-    const found = check(values);
+    // Read the fields themselves: text typed while the page was still loading
+    // is on screen but never reached React's state.
+    const data = new FormData(form.current!);
+    const typed = Object.fromEntries(order.map((f) => [f, String(data.get(f) ?? "")])) as Values;
+    setValues(typed);
+    const found = check(typed);
     setErrors(found);
     const first = order.find((f) => found[f]);
     if (first) {
@@ -58,7 +63,7 @@ export default function ContactForm() {
           service_id: emailjs.service,
           template_id: emailjs.template,
           user_id: emailjs.key,
-          template_params: Object.fromEntries(order.map((f) => [f, values[f].trim()])),
+          template_params: Object.fromEntries(order.map((f) => [f, typed[f].trim()])),
         }),
         signal: AbortSignal.timeout(15000),
       });
@@ -83,8 +88,10 @@ export default function ContactForm() {
   });
   const error = (field: Field) => errors[field] && <span className="err" id={`e-${field}`}>{errors[field]}</span>;
 
+  // The action only runs if Send is pressed before the page is interactive, or
+  // without JavaScript. A bare form would put the message in the address bar.
   return (
-    <form ref={form} className="letter" onSubmit={send} noValidate>
+    <form ref={form} className="letter" onSubmit={send} noValidate action={`mailto:${person.email}`} method="post" encType="text/plain">
       <div className="letter-line">
         <label htmlFor="f-user_name">Hi Malik, I&apos;m</label>
         <span className="slot">

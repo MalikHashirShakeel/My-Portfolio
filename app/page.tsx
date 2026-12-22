@@ -1,17 +1,20 @@
-import Image from "next/image";
 import Link from "next/link";
 import portrait from "@/assets/portrait.jpg";
 import ContactForm from "@/components/ContactForm";
+import Certificate from "@/components/Certificate";
 import Dock from "@/components/Dock";
 import Header from "@/components/Header";
-import { Marked } from "@/components/Marked";
+import HeroStage from "@/components/HeroStage";
+import { Ent, Marked } from "@/components/Marked";
+import CubeHunt from "@/components/play/CubeHunt";
+import Playground from "@/components/play/Playground";
 import SkillsMap from "@/components/SkillsMap";
 import TranscriptChart from "@/components/TranscriptChart";
 import CaptionDemo from "@/components/demos/CaptionDemo";
 import ClassroomDemo from "@/components/demos/ClassroomDemo";
 import PiiDemo from "@/components/demos/PiiDemo";
 import TrafficDemo from "@/components/demos/TrafficDemo";
-import { certificates, gpa, moreProjects, person, repos, semesters, SITE_URL } from "@/lib/content";
+import { certificates, FIELD_KIND, FIELDS, gpa, moreProjects, person, repos, semesters, SITE_URL } from "@/lib/content";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -56,42 +59,38 @@ export default function Home() {
       <Header />
       <main>
         <section className="wrap hero">
-          <div className="face" data-tag="PERSON">
-            <Image src={portrait} alt="Portrait of Malik Hashir Shakeel" sizes="(max-width: 700px) 42vw, 26vw" preload />
+          <div className="hero-copy">
+            <h1>
+              I teach machines to <Ent k="skill"><a href="#pii">read</a></Ent>, <Ent k="skill"><a href="#captioning">see</a></Ent> and{" "}
+              <Ent k="skill"><a href="#traffic">count</a></Ent>.
+            </h1>
+            <p className="hero-who"><Marked>{"{per|Malik Hashir Shakeel}"}</Marked><br /><Marked>{"Data scientist in {loc|Karachi}"}</Marked></p>
+            <div className="hero-end">
+              <a className="btn btn-l" href="#work">Try the projects</a>
+              <Link className="btn btn-l btn-line" href="/resume">Read the resume</Link>
+            </div>
           </div>
-          <div className="hero-text">
-            <h1><Marked>{"I'm {per|Malik Hashir Shakeel}, a data scientist in {loc|Karachi}."}</Marked></h1>{" "}
-            <p>
-              <Marked>
-                {"I took a bank's loan book apart at {org|Techlogix}, taught {skill|BERT} to find names with an F1 of {num|0.97}, and I'm building a system that counts traffic with {skill|YOLOv8}."}
-              </Marked>
-            </p>
-          </div>
-          <div className="hero-end">
-            <a className="btn btn-l" href="#work">Try the projects</a>
-            <Link className="btn btn-l btn-line" href="/resume">Read the resume</Link>
-            <p>The whole page is labelled. Pick a colour in the bar below to find every match.</p>
-          </div>
+          <HeroStage portrait={portrait} />
         </section>
 
         <section id="work" className="band" aria-labelledby="work-h">
           <div className="wrap">
             <h2 id="work-h">Four projects you can use right here</h2>
 
-            <article className="proj">
+            <article className="proj" id="pii">
               <div className="proj-head">
                 <h3>PII Masking Model</h3>
                 <p className="proj-meta"><span><Marked>{"{date|April 2025}"}</Marked></span> <Out href={repos.pii}>Code on GitHub</Out></p>
               </div>
               <div className="proj-text">
                 <p><Marked>{"Finds names and email addresses in text and hides them. I fine-tuned {skill|BERT} on WikiNeural with synthetic emails mixed in, and it reached an F1 of {num|0.97}."}</Marked></p>
-                <p><Marked>{"It works as a cascade: {skill|regex} takes the easy matches, BERT reads the rest, and {skill|Qwen2.5-1.5B} looks for what both missed, with no extra labelled data. Below, a short name list stands in for the two models."}</Marked></p>
+                <p><Marked>{"It works as a cascade: {skill|regex} takes the easy matches, BERT reads the rest, and {skill|Qwen2.5-1.5B} looks for what both missed, with no extra labelled data. Below, a short name list stands in for BERT, and you play the last pass."}</Marked></p>
               </div>
               <PiiDemo />
             </article>
           </div>
 
-          <article className="proj proj-road">
+          <article className="proj proj-road" id="traffic">
             <div className="wrap">
               <div className="proj-head">
                 <h3>Smart Traffic Analytics</h3>
@@ -106,14 +105,14 @@ export default function Home() {
           </article>
 
           <div className="wrap">
-            <article className="proj">
+            <article className="proj" id="captioning">
               <div className="proj-head">
                 <h3>Image Captioning Model</h3>
                 <p className="proj-meta"><span><Marked>{"{date|March 2026}"}</Marked></span> <Out href={repos.caption}>Code on GitHub</Out></p>
               </div>
               <div className="proj-text">
                 <p><Marked>{"A {skill|CNN} looks at the picture and an {skill|LSTM} writes the sentence, one word at a time. I tuned it over many runs and scored the results with BLEU."}</Marked></p>
-                <p><Marked>{"BLEU compares a caption with ones people wrote. Here you write it, and your sentence gets scored on the same idea."}</Marked></p>
+                <p><Marked>{"BLEU compares a caption with ones people wrote. Write one yourself, or let a tiny next-word model try, and see how it scores."}</Marked></p>
               </div>
               <CaptionDemo />
             </article>
@@ -123,22 +122,40 @@ export default function Home() {
                 <h3>ClassConnect</h3>
                 <p className="proj-meta"><span><Marked>{"{date|March to April 2025}"}</Marked></span> <Out href={repos.classroom}>Code on GitHub</Out></p>
                 <p><Marked>{"A virtual classroom built with {skill|Django}. Role-based access decides what each person sees: teachers set work and track who has handed it in, students submit their own."}</Marked></p>
-                <p>Post something as the teacher, then switch to the student and hand it in.</p>
+                <p>Post something as the teacher, switch to the student to hand it in, then switch back and grade it.</p>
               </div>
               <ClassroomDemo />
             </article>
 
-            <h3 className="more-h">More on GitHub</h3>
-            <ul className="more">
+            <div className="more-top">
+              <h3>More on GitHub</h3>
+              <ul className="more-key">{(Object.keys(FIELDS) as (keyof typeof FIELDS)[]).map((f) => <li key={f} data-k={FIELD_KIND[f]}>{FIELDS[f]}</li>)}</ul>
+            </div>
+            <ol className="more">
               {moreProjects.map((p) => (
-                <li key={p.url}>
-                  <Out href={p.url}>{p.title}</Out>
-                  <span>{p.text}</span>
-                  <small>{p.stack}</small>
+                <li key={p.url} data-k={FIELD_KIND[p.field]}>
+                  <svg className="twig" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                    <path className="twig-trunk" d="M18 0V100" />
+                    <path className="twig-arm" d="M18 0C18 50 40 50 100 50" />
+                  </svg>
+                  <span className="more-main">
+                    <Out href={p.url}>{p.title}</Out>
+                    <span>{p.text}</span>
+                    <small>{p.stack}</small>
+                  </span>
                 </li>
               ))}
-            </ul>
+            </ol>
+            <a className="gh" href={person.github} target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 16 16" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg>
+              See everything on GitHub
+            </a>
           </div>
+        </section>
+
+        <section id="play" className="band wrap" aria-labelledby="play-h">
+          <h2 id="play-h">Four small games about the same work</h2>
+          <Playground />
         </section>
 
         <section id="experience" className="band wrap" aria-labelledby="exp-h">
@@ -184,25 +201,27 @@ export default function Home() {
           </div>
           <TranscriptChart />
           <div className="also">
-            <div>
-              <h3>Certificates</h3>
-              <ul>
-                {certificates.map((c) => (
-                  <li key={c.url}><Out href={c.url}>{c.title}</Out> <Marked>{"{org|DeepLearning.AI}, Coursera"}</Marked></li>
-                ))}
-              </ul>
+            <h3>Before university</h3>
+            <ul>
+              <li><Marked>{"{org|DJ Sindh Government Science College}, pre-engineering, {num|84%}"}</Marked></li>
+              <li><Marked>{"{org|Al Burhan Model High School}, matriculation, {num|96%}"}</Marked></li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="practice" className="band wrap" aria-labelledby="practice-h">
+          <h2 id="practice-h">Certificates and practice</h2>
+          <div className="certs">
+            {certificates.map((c) => <Certificate key={c.id} {...c} />)}
+          </div>
+          <p className="note certs-note">Drawn for this page. Click a card to turn it over, or follow the link to the certificate on Coursera.</p>
+          <div className="leet">
+            <div className="leet-text">
+              <h3><Marked>{"{num|270+} problems solved on LeetCode"}</Marked></h3>
+              <p>One cube for each of the first 270. They are also a game, and binary search is how to win it.</p>
+              <Out href={person.leetcode}>See my LeetCode profile</Out>
             </div>
-            <div>
-              <h3>Problem solving</h3>
-              <p><Marked>{"{num|270+} problems solved on LeetCode."}</Marked> <Out href={person.leetcode}>See my profile</Out></p>
-            </div>
-            <div>
-              <h3>Before university</h3>
-              <ul>
-                <li><Marked>{"{org|DJ Sindh Government Science College}, pre-engineering, {num|84%}"}</Marked></li>
-                <li><Marked>{"{org|Al Burhan Model High School}, matriculation, {num|96%}"}</Marked></li>
-              </ul>
-            </div>
+            <CubeHunt />
           </div>
         </section>
 

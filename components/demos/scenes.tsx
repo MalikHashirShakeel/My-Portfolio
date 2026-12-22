@@ -2,7 +2,7 @@
 
 export function BoatScene() {
   return (
-    <svg viewBox="0 0 480 400" role="img" aria-label="A white sailing boat on the sea in front of a setting sun">
+    <svg viewBox="0 0 480 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A white sailing boat on the sea in front of a setting sun">
       <defs>
         <linearGradient id="b-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6d5bd0" /><stop offset=".6" stopColor="#ff9eaf" /><stop offset="1" stopColor="#ffdd8a" /></linearGradient>
         <linearGradient id="b-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e58aa8" /><stop offset="1" stopColor="#3b2f86" /></linearGradient>
@@ -25,7 +25,7 @@ export function BoatScene() {
 
 export function KiteScene() {
   return (
-    <svg viewBox="0 0 480 400" role="img" aria-label="A red kite and a yellow kite flying above city rooftops">
+    <svg viewBox="0 0 480 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A red kite and a yellow kite flying above city rooftops">
       <defs>
         <linearGradient id="k-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4c9df0" /><stop offset="1" stopColor="#d4ecff" /></linearGradient>
       </defs>
@@ -47,7 +47,7 @@ export function KiteScene() {
 
 export function TeaScene() {
   return (
-    <svg viewBox="0 0 480 400" role="img" aria-label="A steaming cup of tea on a wooden table beside two biscuits">
+    <svg viewBox="0 0 480 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A steaming cup of tea on a wooden table beside two biscuits">
       <rect width="480" height="400" fill="#7fe3b0" />
       <circle cx="390" cy="70" r="150" fill="#a5efca" />
       <rect y="268" width="480" height="132" fill="#b9713f" />

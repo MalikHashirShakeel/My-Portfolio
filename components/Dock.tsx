@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { KINDS, type Kind } from "@/lib/content";
 
 const root = () => document.documentElement;
@@ -59,6 +59,17 @@ export default function Dock() {
     else delete root().dataset.mask;
     setMasked(next);
   };
+
+  // The 3D set in the intro picks labels too.
+  const pickRef = useRef(pick);
+  useEffect(() => {
+    pickRef.current = pick;
+  });
+  useEffect(() => {
+    const onPick = (e: Event) => pickRef.current((e as CustomEvent<Kind>).detail);
+    addEventListener("pick-label", onPick);
+    return () => removeEventListener("pick-label", onPick);
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

@@ -1,15 +1,12 @@
 "use client";
 
+import { setLook } from "@/lib/look";
+
 export default function ThemeToggle() {
-  const toggle = () => {
-    const root = document.documentElement;
-    const next = root.dataset.theme === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
-    try {
-      localStorage.setItem("theme", next);
-    } catch {
-      // Private mode: the choice simply lasts for this visit.
-    }
+  const toggle = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const box = e.currentTarget.getBoundingClientRect();
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    setLook({ theme: next }, { x: box.left + box.width / 2, y: box.top + box.height / 2 });
   };
 
   return (

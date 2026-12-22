@@ -1,36 +1,39 @@
-# Malik Hashir — Cyberpunk Portfolio
+# Malik Hashir Shakeel, portfolio
 
-A futuristic, production-ready cyberpunk-themed personal portfolio built with Next.js 14, Tailwind CSS, Framer Motion, and Three.js.
+A data science portfolio built as an annotated document. Names, organisations,
+skills, numbers and dates are labelled the way a named entity recognition model
+labels text. The bar at the bottom finds every match of one kind, or masks them all.
 
-## Tech Stack
-* **Framework:** Next.js 14 (App Router) + TypeScript
-* **Styling:** Tailwind CSS + Custom CSS Variables (Glassmorphism, Neon Glow)
-* **Animations:** Framer Motion
-* **3D Models:** Three.js + @react-three/fiber + @react-three/drei
-* **Particles:** Canvas-based Neural Network animation
-* **Icons:** Lucide React + React Icons
-* **Contact Form:** EmailJS
+Built with Next.js 16 (App Router), React 19 and plain CSS. No UI or animation libraries.
 
-## How to Run
+## Run it
 
-1. **Verify Prerequisites:** Make sure you have Node.js 18.17+ installed.
-2. **Navigate to the project folder:**
-   ```bash
-   cd malik-portfolio
-   ```
-3. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-4. **Environment Setup (Optional):**
-   To make the contact form work, update the EmailJS credentials in `lib/data.ts`.
-5. **Run the development server:**
-   ```bash
-   npm run dev
-   ```
-6. **Open in browser:**
-   Visit: http://localhost:3000
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build && npm start
+npm run lint
+```
 
-## Assets to Replace
-* `public/images/profile.jpg` — Replace with your real portrait photo.
-* `public/resume.pdf` — Replace with your actual PDF resume.
+## Change the content
+
+| What | Where |
+| --- | --- |
+| Links, skills, transcript courses, other projects | `lib/content.ts` |
+| Page copy | `app/page.tsx` |
+| Colours and type | the tokens at the top of `app/globals.css` |
+
+Label a span of copy with `{key|text}`, for example `{org|Techlogix}`. Keys: `per`, `loc`, `org`, `skill`, `num`, `date`.
+
+## Replace the resume or transcript
+
+1. Overwrite `public/resume.pdf` or `public/transcript.pdf`.
+2. Export page one as an image, about 1800px wide, to `assets/resume.webp` or `assets/transcript.webp`.
+   The site shows this image because phones do not display embedded PDFs.
+3. If links on the resume moved, update `hotspots` in `app/resume/page.tsx`.
+4. For a new transcript, add the courses to `semesters` in `lib/content.ts`.
+
+## Contact form
+
+Messages go through EmailJS. Override the defaults with `NEXT_PUBLIC_EMAILJS_SERVICE_ID`,
+`NEXT_PUBLIC_EMAILJS_TEMPLATE_ID` and `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY` in `.env.local`.

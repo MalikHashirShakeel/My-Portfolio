@@ -1,0 +1,6 @@
+# PDFs and images must never have their line endings converted: it corrupts them.
+*.pdf binary
+*.webp binary
+*.jpg binary
+*.jpeg binary
+*.png binary

@@ -88,10 +88,10 @@ export default function ContactForm() {
   });
   const error = (field: Field) => errors[field] && <span className="err" id={`e-${field}`}>{errors[field]}</span>;
 
-  // The action only runs if Send is pressed before the page is interactive, or
-  // without JavaScript. A bare form would put the message in the address bar.
+  // Outside a dialog, method="dialog" submits nothing. So pressing Send before the
+  // page is interactive keeps the text, where a bare form would put it in the URL.
   return (
-    <form ref={form} className="letter" onSubmit={send} noValidate action={`mailto:${person.email}`} method="post" encType="text/plain">
+    <form ref={form} className="letter" onSubmit={send} noValidate method="dialog">
       <div className="letter-line">
         <label htmlFor="f-user_name">Hi Malik, I&apos;m</label>
         <span className="slot">

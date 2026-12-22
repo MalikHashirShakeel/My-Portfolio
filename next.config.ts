@@ -13,6 +13,14 @@ const nextConfig: NextConfig = {
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
         ],
       },
+      // Vercel names downloads after the file, which overrides the link's
+      // download attribute. "inline" keeps Open PDF opening in the browser.
+      ...["Resume", "Transcript"].map((doc) => ({
+        source: `/${doc.toLowerCase()}.pdf`,
+        headers: [
+          { key: "Content-Disposition", value: `inline; filename="Malik_Hashir_Shakeel_${doc}.pdf"` },
+        ],
+      })),
     ];
   },
 };

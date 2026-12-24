@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { areas, gpa, semesters, sum, type Area } from "@/lib/content";
+import { areas, credits, finished, gpa, semesters, type Area } from "@/lib/content";
 
 export default function TranscriptChart() {
   const [area, setArea] = useState<Area | null>(null);
@@ -18,7 +18,8 @@ export default function TranscriptChart() {
   };
 
   const picked = semesters.flatMap((s) => s.courses).filter((c) => !area || c.area === area);
-  const credits = sum(picked, "ch");
+  const done = finished(picked).length;
+  const open = picked.length - done;
 
   return (
     <div className="tc">
@@ -32,7 +33,7 @@ export default function TranscriptChart() {
           ))}
         </div>
         <p className="tc-sum" aria-live="polite">
-          <strong>{gpa(picked).toFixed(2)}</strong> across {picked.length} courses and {credits} credit hours
+          <strong>{gpa(picked).toFixed(2)}</strong> across {done} courses and {credits(picked)} credit hours{open > 0 && `, plus ${open} in progress`}
         </p>
       </div>
       <div ref={strip} className="tc-scroll" tabIndex={0} role="region" aria-label="Courses by semester">
@@ -50,7 +51,7 @@ export default function TranscriptChart() {
                     data-g={c.grade}
                     data-off={!!area && c.area !== area}
                     style={{ "--ch": c.ch ?? 1 } as React.CSSProperties}
-                    title={`${c.code} ${c.name}${c.ch ? `, ${c.ch} credit hours` : ", pass or fail"}`}
+                    title={`${c.code} ${c.name}${c.ch ? `, ${c.ch} credit hours` : ", pass or fail"}${c.grade === "IP" ? ", in progress" : ""}`}
                   >
                     <span>{c.short ?? c.name}</span>
                     <b>{c.grade}</b>
@@ -62,7 +63,7 @@ export default function TranscriptChart() {
         </ol>
       </div>
       <p className="note">
-        Block height shows credit hours; stronger yellow is a higher grade. Averages are worked out from the grade points on the transcript.
+        Block height shows credit hours; stronger yellow is a higher grade. Averages are worked out from the grade points, and leave out the project still in progress (IP). Fall 2026 is a provisional result that the transcript file doesn&apos;t include yet.
       </p>
     </div>
   );

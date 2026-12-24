@@ -466,7 +466,7 @@ kbd { display: grid; place-items: center; width: 26px; height: 26px; border-radi
 .tc-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; }
 .tc-sum strong { font-size: 1.6rem; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .tc-scroll { overflow-x: auto; }
-.tc-cols { display: grid; grid-template-columns: repeat(6, minmax(150px, 1fr)); gap: 8px; }
+.tc-cols { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(150px, 1fr); gap: 8px; }
 .tc-cols h3 { display: flex; flex-direction: column; padding-bottom: 8px; font-size: 0.95rem; font-weight: 600; letter-spacing: 0; line-height: 1.5; color: var(--soft); }
 .tc-cols h3 strong { font-size: clamp(1.6rem, 2.6vw, 2.4rem); line-height: 1.15; letter-spacing: -0.03em; color: var(--text); }
 .tc-cols ul { display: grid; gap: 3px; }
@@ -477,6 +477,8 @@ kbd { display: grid; place-items: center; width: 26px; height: 26px; border-radi
 [data-g="A"] { --g: color-mix(in srgb, var(--num) 66%, #ffffff); }
 [data-g="A-"] { --g: color-mix(in srgb, var(--num) 36%, #ffffff); }
 [data-g="B+"] { --g: color-mix(in srgb, var(--date) 40%, #ffffff); }
+[data-g="IP"] { --g: color-mix(in srgb, var(--num) 10%, #ffffff); outline: 2px dashed var(--num); outline-offset: -2px; }
+.tc-cols [data-g="IP"][data-off="true"] { outline: 0; }
 [data-g="B-"], [data-g="P"] { --g: color-mix(in srgb, var(--date) 72%, #ffffff); }
 .also { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 10px 40px; padding-top: clamp(36px, 4vw, 56px); }
 .also h3 { font-size: 1.35rem; }
@@ -611,6 +613,10 @@ tfoot td { font-weight: 700; }
   .face { width: min(56%, 300px); }
   .hero-stage .loader { bottom: auto; top: 26px; }
 }
+/* Too narrow for every semester: leave part of the next one showing. */
+@media (max-width: 1200px) {
+  .tc-cols { grid-auto-columns: max(150px, 18%); }
+}
 @media (max-width: 760px) {
   .proj-text, .pii, .cap, .record-grid, .also, .certs { grid-template-columns: minmax(0, 1fr); }
   .pii textarea, .pii-text { min-height: 170px; }
@@ -620,7 +626,7 @@ tfoot td { font-weight: 700; }
   .road-view, .road-stage { height: clamp(360px, 98vw, 70svh); }
   .more-main { grid-template-columns: minmax(0, 1fr); padding-left: 26px; }
   .more small { grid-column: 1; }
-  .tc-cols { grid-template-columns: repeat(6, 46%); }
+  .tc-cols { grid-auto-columns: max(148px, 46%); }
   .months { font-size: 0.95rem; }
   .months span { padding-left: 5px; }
   .slot { flex-basis: 100%; }

@@ -201,7 +201,10 @@ export const skillGroups: {
   },
 ];
 
-/* ---------- Transcript, copied from the 23 June 2026 record ---------- */
+/* ---------- Transcript, copied from the 23 June 2026 record ----------
+   Fall 2026 is from the provisional result of 24 December 2026. The PDF in
+   public/ doesn't have it yet: swap the file, assets/transcript.webp and the
+   notes about it once the university updates the full transcript. */
 
 export type Area = "ai" | "computing" | "maths" | "electronics" | "general";
 
@@ -297,12 +300,28 @@ export const semesters: { term: string; courses: Course[] }[] = [
       c("CS-324", "Machine Learning", 4, "A+", 16, "ai"),
     ],
   },
+  {
+    term: "Fall 2026",
+    courses: [
+      c("CS-434", "Bioinformatics", 2, "A", 8, "ai"),
+      c("CS-425", "Entrepreneurship for Computer Engineers", 3, "B+", 10.2, "general"),
+      c("CS-406", "Computer Engineering Project", 6, "IP", null, "computing"),
+      c("CS-431", "Digital System Design", 4, "A+", 16, "electronics"),
+      c("EA-227", "French Language-II", null, "P", null, "general", "French Language II"),
+      c("CS-419", "Digital Signal Processing", 4, "A", 16, "electronics"),
+    ],
+  },
 ];
+
+/* "IP" is a course still in progress: it has credit hours but no grade yet. */
+export const finished = (courses: Course[]) => courses.filter((course) => course.grade !== "IP");
 
 export const sum = (courses: Course[], key: "ch" | "gp") =>
   courses.reduce((total, course) => total + (course[key] ?? 0), 0);
 
-export const gpa = (courses: Course[]) => sum(courses, "gp") / sum(courses, "ch");
+export const credits = (courses: Course[]) => sum(finished(courses), "ch");
+
+export const gpa = (courses: Course[]) => sum(courses, "gp") / credits(courses);
 
 export const certificates = [
   {

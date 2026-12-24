@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import DocPage from "@/components/DocPage";
 import image from "@/assets/transcript.webp";
-import { gpa, semesters, sum } from "@/lib/content";
+import { credits, gpa, semesters } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Transcript",
@@ -19,7 +19,8 @@ export default function TranscriptPage() {
       back={{ href: "/#education", label: "Portfolio" }}
     >
       <section className="record" aria-labelledby="record-h">
-        <h2 id="record-h">The same record as text</h2>
+        <h2 id="record-h">Every course as text</h2>
+        <p>The document above is dated 23 June 2026. Fall 2026 is from a provisional result of 24 December 2026 and isn&apos;t in it yet.</p>
         <div className="record-grid">
           {semesters.map((s) => (
             <table key={s.term}>
@@ -39,12 +40,12 @@ export default function TranscriptPage() {
                 ))}
               </tbody>
               <tfoot>
-                <tr><td>Semester total</td><td>{sum(s.courses, "ch")}</td><td></td></tr>
+                <tr><td>Semester total</td><td>{credits(s.courses)}</td><td></td></tr>
               </tfoot>
             </table>
           ))}
         </div>
-        <p className="note">Semester averages are worked out from the grade points. EA-200 Community Services: passed.</p>
+        <p className="note">Semester averages are worked out from the grade points. IP means in progress: those credits don&apos;t count until the course is graded. EA-200 Community Services: passed.</p>
       </section>
     </DocPage>
   );
